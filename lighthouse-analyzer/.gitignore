@@ -1,4 +1,10 @@
+# Work directory (generated code)
+work/
+
+# Python
 __pycache__/
 *.pyc
 venv/
+
+# OS
 .DS_Store

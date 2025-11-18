@@ -2,16 +2,26 @@
 
 Execute these 3 prompts sequentially to build a complete website performance analyzer.
 
+## Setup
+
+Before starting, create the work directory:
+```bash
+mkdir -p work/src work/reports
+cd work
+python -m venv venv
+source venv/bin/activate
+```
+
 ---
 
 ## Prompt 1: URL Discovery
 
 ```
-Create src/sitemap.py that discovers all page URLs from a website. Implement two methods:
+Create work/src/sitemap.py that discovers all page URLs from a website. Implement two methods:
 1. get_urls_from_sitemap(url) - parse XML sitemap, handle sitemap index files recursively
 2. get_urls_from_crawl(base_url) - fallback when sitemap fails: fetch homepage, extract all internal links matching /en/* pattern, return unique URLs
 
-Main function get_urls(base_url) should try sitemap first, if it returns empty or fails, use crawl method. Also create src/requirements.txt with: requests, beautifulsoup4, lxml, tqdm.
+Main function get_urls(base_url) should try sitemap first, if it returns empty or fails, use crawl method. Also create work/src/requirements.txt with: requests, beautifulsoup4, lxml, tqdm.
 ```
 
 ---
@@ -19,7 +29,7 @@ Main function get_urls(base_url) should try sitemap first, if it returns empty o
 ## Prompt 2: Lighthouse Analyzer
 
 ```
-Create src/analyzer.py that runs Lighthouse CLI on URLs. For each URL, run BOTH mobile and desktop audits:
+Create work/src/analyzer.py that runs Lighthouse CLI on URLs. For each URL, run BOTH mobile and desktop audits:
 - Mobile: lighthouse URL --output=json --chrome-flags="--headless" (default is mobile)
 - Desktop: lighthouse URL --output=json --chrome-flags="--headless" --form-factor=desktop --screenEmulation.disabled
 
@@ -52,7 +62,7 @@ Return dict with 'mobile' and 'desktop' keys. Show progress bar. Handle timeouts
 ## Prompt 3: HTML Report Generator
 
 ```
-Create src/reporter.py that generates a beautiful single-file HTML report from Lighthouse results. Include:
+Create work/src/reporter.py that generates a beautiful single-file HTML report from Lighthouse results. Include:
 
 1) Report Header: show analysis parameters (base URL, pages analyzed, date/time, timeout settings)
 
@@ -74,5 +84,16 @@ Create src/reporter.py that generates a beautiful single-file HTML report from L
 
 Use modern CSS: gradients, shadows, color-coded metrics (green >90, orange 50-90, red <50). Make the "how to fix" section expandable/collapsible for cleaner UI.
 
-Create src/main.py that orchestrates: get URLs from base URL, analyze with Lighthouse (mobile + desktop), generate report in reports/report.html. Support CLI arguments: --max-pages (default 5), --url, --timeout. Print total URLs found and how many will be analyzed. Pass all parameters to reporter to display in report header.
+Create work/src/main.py that orchestrates: get URLs from base URL, analyze with Lighthouse (mobile + desktop), generate report in work/reports/report.html. Support CLI arguments: --max-pages (default 5), --url, --timeout. Print total URLs found and how many will be analyzed. Pass all parameters to reporter to display in report header.
+```
+
+---
+
+## Running
+
+After executing all prompts:
+```bash
+pip install -r work/src/requirements.txt
+python work/src/main.py --max-pages 5
+open work/reports/report.html
 ```

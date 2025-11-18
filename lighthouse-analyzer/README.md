@@ -1,97 +1,59 @@
 # Lighthouse Analyzer - AI Showcase
 
-## Overview
+An educational showcase demonstrating how to build a complete website performance analyzer using AI-assisted development with just 3 simple prompts.
 
-This showcase demonstrates how to use AI (LLM) to build a complete website performance analyzer in just 3-4 simple prompts. The tool:
+## Purpose
 
-1. Discovers all pages from a website's sitemap
-2. Runs Lighthouse audits on each page
-3. Generates a comprehensive HTML report with:
-   - Executive summary with animated score gauges
+This showcase demonstrates:
+- **Meta-prompting**: Using AI to generate its own task breakdown
+- **Rapid development**: From zero to working tool in ~30 minutes
+- **Real results**: Professional HTML report with actionable insights
+
+## What It Does
+
+The generated tool:
+1. Discovers all pages from a website (sitemap or crawling)
+2. Runs Lighthouse audits (mobile + desktop) on each page
+3. Generates a detailed HTML report with:
    - Core Web Vitals (LCP, FCP, TBT, TTI, SI, CLS)
-   - Top issues across all pages
-   - Detailed per-page analysis with opportunities and diagnostics
+   - Performance scores across 4 categories
+   - Issues with specific fix recommendations
 
-**Target site**: http://lexus.com.sa
+## How to Use
 
-## Wow Factor
-
-- **Meta-prompting**: AI generates its own task breakdown
-- **Speed**: From zero to working tool in ~15 minutes
-- **Real results**: Professional HTML report with visual gauges and actionable insights
-- **Simplicity**: Each prompt is 1-3 sentences
-
-## Prerequisites
-
-- Python 3.8+
-- Node.js (for Lighthouse CLI)
-- Chrome browser
-
-## Quick Start
-
-```bash
-# Install Lighthouse CLI globally
-npm install -g lighthouse
-
-# Setup Python environment
-cd lighthouse-analyzer
-python -m venv venv
-source venv/bin/activate  # or `venv\Scripts\activate` on Windows
-pip install -r src/requirements.txt
-
-# Run the analyzer (default: 10 pages)
-python src/main.py
-
-# Or specify max pages
-python src/main.py --max-pages 5
-
-# Analyze a different site
-python src/main.py --url https://example.com --max-pages 10
-```
+1. Open `prompts.md`
+2. Execute each prompt sequentially with an AI assistant
+3. Generated code will be created in `work/` directory
+4. Run the analyzer and open the HTML report
 
 ## Structure
 
 ```
 lighthouse-analyzer/
-├── README.md           # This file
-├── prompts.md          # Tested prompts sequence (the showcase)
-├── src/                # Generated Python code
-│   ├── main.py         # Entry point
-│   ├── sitemap.py      # Sitemap parser
-│   ├── analyzer.py     # Lighthouse runner
-│   ├── reporter.py     # HTML report generator
-│   └── requirements.txt
-└── reports/            # Generated reports
+├── README.md       # This file
+├── prompts.md      # The 3 prompts to execute
+├── .gitignore      # Ignores work/ directory
+└── work/           # Generated code (gitignored)
+    ├── src/
+    └── reports/
 ```
 
-## Report Highlights
+## Prerequisites
 
-The generated report includes:
+- Python 3.8+
+- Node.js (for Lighthouse CLI: `npm install -g lighthouse`)
+- Chrome browser
 
-- **Executive Summary**: Pages analyzed, overall score, performance score, common issues count
-- **Score Gauges**: Animated circular gauges for Performance, Accessibility, Best Practices, SEO
-- **Top Issues**: Table showing most common issues across all pages
-- **Per-Page Details**:
-  - Score badges for all 4 categories
-  - Core Web Vitals with color-coded thresholds (LCP, FCP, TBT, TTI, SI, CLS)
-  - Opportunities with potential savings (e.g., "Save 1200ms")
-  - Diagnostics (DOM size, main thread work, etc.)
-  - Prioritized issues to address
+## Target Audience
 
-## For Presenters
-
-1. Open `prompts.md` - this is your script
-2. Execute each prompt in sequence
-3. Show results after each step
-4. Final reveal: open the generated HTML report
-5. Highlight: Color-coded metrics, actionable opportunities, per-page diagnostics
+EPAM employees learning AI-assisted development techniques.
 
 ## Time Estimate
 
 - Setup: 2 minutes
-- Prompt execution: 15-20 minutes
-- Demo & discussion: 10 minutes
+- Prompt execution: 20-30 minutes
+- Demo run: 5 minutes (5 pages)
 
 ---
 
-*Created as an AI-assisted development showcase for EPAM educational purposes*
+*Created for EPAM AI educational purposes*
